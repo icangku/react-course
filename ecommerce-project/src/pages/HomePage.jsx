@@ -3,7 +3,8 @@ import './HomePage.css'
 
 export function HomePage() {
   return (
-    <>
+    <> 
+      <link rel="icon" type="image/png" href="public/home-favicon.png" />
       <title>E-Commerce Project</title>
       <Header/>
       <div className="home-page">
