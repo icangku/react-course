@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>React Basics</title>
+    <style>
+      body{
+        font-family: 'Courier New', Courier, monospace;
+        margin: 0;
+      }
+      button {
+        background-color: green;
+        color: white;
+        padding: 10px 12px;
+        border: none;
+        margin: 2px;
+        cursor: pointer;
+      }
+
+      .container {
+        display: flex;
+        height: 100vh;
+        justify-content: center;
+        background-color: rgb(200, 200, 200);
+        align-items: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="js-container"></div>
+
+    <script src="react-basics.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="https://unpkg.com/supersimpledev/dayjs.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+      function App(){
+        const [click, setClicks] = React.useState(0)
+        const buttonRef = React.useRef();
+
+        function increaseClick(){
+          setClicks(click+1)
+        }
+
+        function resetTimer(){
+          setClicks(0)
+          clearInterval(0)
+        }
+
+        function autoClick(){
+          setInterval(() => {
+            const buttonElem = buttonRef.current;
+            if(buttonElem){
+              buttonElem.click();
+            }
+          }, 1000)
+        }
+
+        return (
+          <div className="container">
+            <button onClick={increaseClick} ref={buttonRef}>Clicked {click} {click === 1 ? 'time' : 'times'}</button>
+            <button onClick={resetTimer}>Reset</button>
+            <button onClick={autoClick}>Auto Click</button>
+          </div>
+        );
+      }
+
+      const container = document.querySelector('.js-container');
+      const root = ReactDOM.createRoot(container);
+      root.render(<App/>);
+    </script>
+  </body>
+</html>
