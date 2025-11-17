@@ -7,6 +7,7 @@ import { NotFound } from './pages/NotFound'
 import axios from 'axios'
 import { useEffect, useState } from 'react'
 import './App.css'
+window.axios = axios
 
 function App() {
   const [cart, setCart] = useState([]);
