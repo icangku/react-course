@@ -22,6 +22,7 @@ export function DeliveryOptions({deliveryOptions, cartItem, loadCart}) {
         return (
           <div key={deliveryOption.id} className="delivery-option"
             onClick={updateDeliveryOptions}
+            data-testid="delivery-option"
           >
             <input
               type="radio"
@@ -29,6 +30,7 @@ export function DeliveryOptions({deliveryOptions, cartItem, loadCart}) {
               className="delivery-option-input"
               onChange={() => {}}
               name={`delivery-option-${cartItem.productId}`}
+              data-testid="delivery-option-input"
             />
             <div>
               <div className="delivery-option-date">
